@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jakarta and South Tangerang Auctions</title>
+<style>
+:root{
+  /* Palet abu-abu netral bergaya Space Gray; aksen biru untuk tindakan utama */
+  --bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e8e8ed;--head:#fafafc;--hover:#f5f5f7;
+  --hero1:#3a3a3d;--hero2:#1d1d1f;--hero-ink:#f5f5f7;--hero-mute:#a1a1a6;
+  --accent:#0071e3;--accent-ink:#ffffff;--link:#0066cc;
+  --red-bg:#ffe5e2;--red-ink:#b3261e;--amb-bg:#fff0d1;--amb-ink:#8a5200;--grn-bg:#e6f4ea;--grn-ink:#1b6b3a;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#303030;--card:#3b3b3d;--ink:#f5f5f7;--mute:#b4b4b9;--line:#515154;--head:#444446;--hover:#4a4a4d;
+  --hero1:#3a3a3d;--hero2:#1d1d1f;--accent:#2997ff;--accent-ink:#00121f;--link:#2997ff;
+  --red-bg:#4a1d18;--red-ink:#ffb4a8;--amb-bg:#473512;--amb-ink:#ffd78a;--grn-bg:#16352a;--grn-ink:#9fe0c4;--shadow:none;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#303030;--card:#3b3b3d;--ink:#f5f5f7;--mute:#b4b4b9;--line:#515154;--head:#444446;--hover:#4a4a4d;
+  --hero1:#3a3a3d;--hero2:#1d1d1f;--accent:#2997ff;--accent-ink:#00121f;--link:#2997ff;
+  --red-bg:#4a1d18;--red-ink:#ffb4a8;--amb-bg:#473512;--amb-ink:#ffd78a;--grn-bg:#16352a;--grn-ink:#9fe0c4;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.47;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1500px;margin:0 auto;padding:0 20px}
+.hero .wrap{position:relative}
+.hero{background:radial-gradient(900px 300px at 85% -10%,rgba(255,255,255,.10),transparent 60%),linear-gradient(160deg,var(--hero1) 0%,var(--hero2) 70%);color:var(--hero-ink);padding:64px 0 34px;border-radius:0 0 28px 28px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;font-weight:600;letter-spacing:-.022em;margin:0 0 10px;text-wrap:balance}
+.hero p{margin:0;color:var(--hero-mute);font-size:clamp(12.5px,1.45vw,15px);max-width:none}
+.theme{position:absolute;top:-44px;right:20px;width:56px;height:30px;min-height:0;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);cursor:pointer}
+.theme::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f59e0b' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4' fill='%23f59e0b'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1'/%3E%3C/svg%3E") center/16px 16px no-repeat;transition:transform .2s}
+.theme[aria-checked=true]::after{transform:translateX(26px);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z' fill='%230071e3'/%3E%3C/svg%3E") center/15px 15px no-repeat}
+.theme[aria-checked=true]{background:#0071e3;border-color:#0071e3}
+.lang{position:absolute;top:-44px;right:88px;width:68px;height:30px;min-height:0;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);display:flex;gap:0;cursor:pointer}
+.lang span{flex:1;display:flex;align-items:center;justify-content:center;border-radius:999px;font-size:12px;font-weight:600;color:rgba(255,255,255,.75);transition:background .2s,color .2s}
+.lang span.on{background:#fff;color:#1d1d1f}
+.theme:hover:not(:disabled){background:rgba(255,255,255,.22)}
+.theme[aria-checked=true]:hover:not(:disabled){background:#0071e3}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.main{padding-top:24px;padding-bottom:48px}
+button{font:inherit;font-weight:500;border-radius:980px;border:1px solid rgba(255,255,255,.28);background:transparent;color:var(--hero-ink);padding:11px 22px;cursor:pointer;min-height:44px;transition:background .15s,opacity .15s}
+button:hover:not(:disabled){background:rgba(255,255,255,.10)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button.primary:hover:not(:disabled){background:var(--accent);opacity:.88}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.status{color:var(--hero-mute);min-height:22px;font-size:14px}
+.status.err{color:#ffb4a8}
+.prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 0 16px;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.sum{display:none;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.sum span{background:var(--card);border-radius:980px;padding:6px 14px;font-size:13px;color:var(--mute);box-shadow:var(--shadow)}
+.sum b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.tw{overflow:auto;max-height:calc(100vh - 16px);background:var(--card);border-radius:20px;box-shadow:var(--shadow);display:none}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:var(--head);box-shadow:0 1px 0 var(--line);color:var(--mute);font-size:12px;font-weight:600;white-space:nowrap;vertical-align:bottom;position:sticky;top:0;z-index:1}
+th:first-child,td:first-child{padding-left:18px}
+th:last-child,td:last-child{padding-right:18px}
+tbody tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right}
+td.big{font-weight:600}
+tbody tr:hover{background:var(--hover)}
+td a{color:var(--link);text-decoration:none;font-weight:500}
+td a:hover{text-decoration:underline}
+.pill{display:inline-block;min-width:30px;text-align:center;border-radius:980px;padding:2px 10px;font-weight:600;background:var(--grn-bg);color:var(--grn-ink)}
+.pill.soon{background:var(--red-bg);color:var(--red-ink)}
+.pill.mid{background:var(--amb-bg);color:var(--amb-ink)}
+footer{margin-top:20px;color:var(--mute);font-size:12.5px;max-width:none}
+
+[hidden]{display:none!important}
+.main button{border-color:var(--line);color:var(--ink)}
+.main button:hover:not(:disabled){background:var(--hover)}
+.tools{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px;margin:0 0 16px;display:flex;flex-direction:column;gap:12px}
+.trow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input,.tools select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;min-width:0}
+.tools input[type=search]{flex:1 1 220px}
+.tools input[type=number]{width:175px}
+.tools select{flex:0 1 190px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.main button.chip{padding:8px 16px;min-height:40px;background:var(--bg)}
+.main button.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.sortbox{display:flex;gap:8px;align-items:center;margin-left:auto}
+.sortbox label{color:var(--mute);font-size:13px}
+.main button.ghost{border-color:transparent;color:var(--link)}
+th[data-k]{cursor:pointer;user-select:none}
+th[data-k]:hover{color:var(--ink)}
+th.asc::after{content:" \2191"}
+th.desc::after{content:" \2193"}
+.more{display:flex;justify-content:center;margin-top:16px}
+.none{display:none;padding:32px 16px;text-align:center;color:var(--mute);background:var(--card);border-radius:20px;box-shadow:var(--shadow)}
+@media (max-width:760px){
+  .wrap{padding:0 14px}
+  .theme{position:absolute;top:-40px;right:14px}
+  .lang{position:absolute;top:-40px;right:80px}
+  .hero{padding:56px 0 26px;border-radius:0 0 22px 22px}
+  .bar button{flex:1 1 100%}
+  .tools input[type=number]{flex:1 1 45%;width:auto}
+  .tools select{flex:1 1 100%}
+  .sortbox select{flex:1 1 auto}
+  .sortbox{margin-left:0;width:100%}
+  .sortbox select{flex:1 1 auto}
+  .main{padding-top:16px}
+  .tw{background:none;box-shadow:none;border-radius:0;overflow:visible;max-height:none}
+  table,tbody{display:block;font-size:15px}
+  thead{display:none}
+  tr{display:block;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:12px 16px;margin-bottom:14px}
+  td{display:flex;justify-content:space-between;gap:12px;white-space:normal;border:0;padding:6px 0;text-align:right}
+  td:first-child,td:last-child{padding-left:0;padding-right:0}
+  td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:0 0 46%}
+  td.n{text-align:right}
+  td.big{font-size:17px}
+  tbody tr:hover{background:var(--card)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.sortbox label{white-space:nowrap}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="wrap">
+    <button id="lang" class="lang" type="button" aria-label="Language" title="Language"><span data-l="en">EN</span><span data-l="id">ID</span></button>
+    <button id="theme" class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme" title="Dark theme"></button>
+    <h1 data-i="h1"></h1>
+    <p data-i="desc"></p>
+    <div class="bar">
+      <button id="go" class="primary" type="button" data-i="go"></button>
+      <button id="xl" type="button" disabled data-i="xl"></button>
+      <span id="st" class="status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+<div class="wrap main">
+  <div class="prog" id="pg"><i id="pgi"></i></div>
+  <div class="sum" id="sum"></div>
+  <div class="tools" id="tools" hidden>
+    <div class="trow">
+      <input id="q" type="search" data-ph="search" data-al="search">
+      <select id="fkota" data-al="h_kota"></select>
+      <select id="fkec" data-al="h_kec"></select>
+      <select id="fsisa" data-al="h_bl">
+        <option value="" data-i="f_all"></option><option value="2" data-i="f_2"></option>
+        <option value="7" data-i="f_7"></option><option value="14" data-i="f_14"></option><option value="30" data-i="f_30"></option>
+      </select>
+      <input id="fmin" type="number" min="0" step="50" inputmode="numeric" data-ph="min" data-al="min">
+      <input id="fmax" type="number" min="0" step="50" inputmode="numeric" data-ph="max" data-al="max">
+    </div>
+    <div class="trow">
+      <div class="chips" id="fjenis" role="group" data-al="h_jenis"></div>
+      <div class="sortbox">
+        <label for="sk" data-i="sortby"></label>
+        <select id="sk">
+          <option value="nl" data-i="h_nl"></option><option value="uj" data-i="h_uj"></option><option value="est" data-i="s_est"></option>
+          <option value="luas" data-i="s_luas"></option><option value="sisa" data-i="h_sisa"></option><option value="dp" data-i="h_dp"></option>
+          <option value="kel" data-i="h_kel"></option><option value="kec" data-i="h_kec"></option><option value="kota" data-i="h_kota"></option><option value="jenis" data-i="h_jenis"></option>
+        </select>
+        <button id="sd" type="button" data-al="dir"></button>
+      </div>
+      <button id="rs" type="button" class="ghost" data-i="reset"></button>
+    </div>
+  </div>
+  <div class="none" id="none" data-i="none"></div>
+  <div class="tw" id="tw">
+    <table>
+      <thead><tr>
+        <th class="n" data-i="h_no"></th><th data-k="jenis" data-i="h_jenis"></th><th data-k="kota" data-i="h_kota"></th><th data-k="kel" data-i="h_kel"></th><th data-k="kec" data-i="h_kec"></th><th data-k="pos" data-i="h_pos"></th><th class="n" data-k="luas" data-i="h_luas"></th>
+        <th class="n" data-k="uj" data-i="h_uj"></th><th class="n" data-k="nl" data-i="h_nl"></th><th class="n" data-k="est" data-i="h_est"></th>
+        <th data-k="dp" data-i="h_dp"></th><th data-k="bl" data-i="h_bl"></th><th class="n" data-k="sisa" data-i="h_sisa"></th><th data-k="sert" data-i="h_sert"></th><th data-i="h_link"></th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+  <footer data-i="foot"></footer>
+</div>
+<script>
+(function(){
+"use strict";
+var API="https://api.lelang.go.id/api/v1/landing-page/";
+var KOTA_IDS=["0b604cea-bb6d-4127-962f-ccbc396150ec","ce349395-9f65-47f3-822e-78c2f0164941","f395df80-09bd-4fe0-a638-99b50afc3741","6f923978-fbeb-432a-a85a-bbc3d31382c4","a48360c4-f601-495e-8e46-664deb4c55e8","8b301047-9714-481a-8c66-9a456399e5e7"];
+function listUrl(page){return API+"katalog-lot-lelang?limit=1000&dcp=true&limitatas=2000000000&namakategori%5B%5D=Tanah&namakategori%5B%5D=Rumah&namakategori%5B%5D=Apartemen&urutan=termahal"+KOTA_IDS.map(function(i){return "&lokasi%5B%5D="+i;}).join("")+"&page="+page;}
+function kotaNama(s){return tc(String(s||"").replace(/^(KOTA ADM\.|KAB\. ADM\.|KOTA|KAB\.)\s*/i,"").trim())||"-";}
+var LANG="en";
+var D={
+en:{h1:"Jakarta and South Tangerang Auctions",
+desc:"Land, houses, and apartments across Jakarta and South Tangerang. Limit value up to Rp2 billion. The view starts on South Jakarta, change it with the city filter. Data from lelang.go.id.",
+go:"Fetch auction data",xl:"Download Excel",idle:"Press the button to fetch the latest data.",
+search:"Search sub-district or district",min:"Min limit (million)",max:"Max limit (million)",
+f_all:"All auction deadlines",f_2:"Ending in 2 days or less",f_7:"Within 7 days",f_14:"Within 14 days",f_30:"Within 30 days",
+sortby:"Sort by",desc_:"Descending",asc_:"Ascending",dir:"Change sort direction",reset:"Reset",none:"No lots match these filters.",
+h_no:"No",h_jenis:"Type",h_kota:"City",h_kel:"Sub-district",h_kec:"District",h_pos:"Postal Code",h_luas:"Area (m²)",h_uj:"Bid Deposit",h_nl:"Limit Value",h_est:"Est. Cost (+2%)",
+h_dp:"Deposit Deadline",h_bl:"Auction Deadline",h_sisa:"Days Left",h_sert:"Land Title",h_link:"Link",s_est:"Est. Cost",s_luas:"Area",
+foot:"Sub-district and district come from the lot address. Postal code comes from the address, otherwise from Pos Indonesia data by sub-district. Est. Cost = Limit Value plus 2% (auction fee, Bea Lelang).",
+all_city:"All cities",all_kec:"All districts",shown:"Shown",of:"of",end2:"Ending in 2 days or less",
+fl:"Fetching lot list...",fd:"Fetching details {d} of {n} lots...",
+done:"{n} lots found, fetched {t}.",mism:" Site shows {x}, which does not match.",fail:" {g} lots failed to load details (columns filled with -).",
+err:"Failed to fetch data: {m}. Check your internet connection and try again. If it keeps failing, the site structure may have changed.",
+csv:"The Excel library could not be loaded (internet required), so a CSV was downloaded and the Link column holds full URLs.",
+theme:"Dark theme",lang:"Language",title:"Jakarta and South Tangerang Auctions",
+C:{"Jakarta Selatan":"South Jakarta","Jakarta Barat":"West Jakarta","Jakarta Pusat":"Central Jakarta","Jakarta Timur":"East Jakarta","Jakarta Utara":"North Jakarta","Tangerang Selatan":"South Tangerang"},J:{Tanah:"Land",Rumah:"House",Apartemen:"Apartment",Komersial:"Commercial",Lainnya:"Other"},
+M:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],loc:"en-GB",sheet:"Auctions",file:"auctions-jakarta-tsel-",ts:":",th:",",dc:"."},
+id:{h1:"Lelang Jakarta dan Tangerang Selatan",
+desc:"Tanah, rumah, dan apartemen di seluruh Jakarta dan Tangerang Selatan. Nilai limit sampai Rp2 miliar. Tampilan awal Jakarta Selatan, ganti lewat filter kota. Data dari lelang.go.id.",
+go:"Ambil data lelang",xl:"Unduh Excel",idle:"Tekan tombol untuk mengambil data terbaru.",
+search:"Cari kelurahan atau kecamatan",min:"Limit min (juta)",max:"Limit maks (juta)",
+f_all:"Semua batas lelang",f_2:"Berakhir 2 hari lagi atau kurang",f_7:"Dalam 7 hari",f_14:"Dalam 14 hari",f_30:"Dalam 30 hari",
+sortby:"Urutkan",desc_:"Menurun",asc_:"Menaik",dir:"Ubah arah urutan",reset:"Atur ulang",none:"Tidak ada lot yang cocok dengan filter ini.",
+h_no:"No",h_jenis:"Jenis",h_kota:"Kota",h_kel:"Kelurahan",h_kec:"Kecamatan",h_pos:"Kode Pos",h_luas:"Luas (m²)",h_uj:"Uang Jaminan",h_nl:"Nilai Limit",h_est:"Estimasi Biaya (+2%)",
+h_dp:"Deadline DP",h_bl:"Batas Lelang",h_sisa:"Sisa Hari",h_sert:"Sertifikat",h_link:"Link",s_est:"Estimasi Biaya",s_luas:"Luas",
+foot:"Kelurahan dan kecamatan dari alamat lot. Kode pos dari alamat, jika tidak ada dari data Pos Indonesia per kelurahan. Estimasi Biaya = Nilai Limit ditambah 2% (Bea Lelang).",
+all_city:"Semua kota",all_kec:"Semua kecamatan",shown:"Ditampilkan",of:"dari",end2:"Berakhir 2 hari lagi atau kurang",
+fl:"Mengambil daftar lot...",fd:"Mengambil detail {d} dari {n} lot...",
+done:"{n} lot ditemukan, diambil {t}.",mism:" Jumlah di situs {x}, tidak cocok.",fail:" {g} lot gagal dimuat detailnya (kolom diisi -).",
+err:"Gagal mengambil data: {m}. Cek koneksi internet, lalu coba lagi. Jika terus gagal, struktur situs mungkin berubah.",
+csv:"Library Excel tidak termuat (butuh internet), yang diunduh berupa CSV dan kolom Link berisi alamat lengkap.",
+theme:"Tema gelap",lang:"Bahasa",title:"Lelang Jakarta dan Tangsel",
+C:{},J:{},M:["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"],loc:"id-ID",sheet:"Lelang",file:"lelang-jakarta-tangsel-",ts:".",th:".",dc:","}
+};
+function t(k,a){var s=D[LANG][k];if(s==null){s=D.id[k];}if(s==null){s=k;}if(a){Object.keys(a).forEach(function(x){s=s.replace("{"+x+"}",a[x]);});}return s;}
+function jl(v){return D[LANG].J[v]||v;}
+function cl(v){return D[LANG].C[v]||v;}
+var BULAN=null;
+
+
+// Kelurahan, kecamatan, kode pos: data Pos Indonesia (repositori pentagonal/Indonesia-Postal-Code), Jakarta dan Tangerang Selatan.
+var KELT={"Jakarta Utara":["Ancol|Pademangan|14430","Cilincing|Cilincing|14120","Kali Baru|Cilincing|14110","Kamal Muara|Penjaringan|14470","Kapuk Muara|Penjaringan|14460","Kebon Bawang|Tanjung Priok|14320","Kelapa Gading Barat|Kelapa Gading|14240","Kelapa Gading Timur|Kelapa Gading|14240","Koja|Koja|14210","Lagoa|Koja|14270","Marunda|Cilincing|14150","Pademangan Barat|Pademangan|14420","Pademangan Timur|Pademangan|14410","Papanggo|Tanjung Priok|14340","Pegangsaan Dua|Kelapa Gading|14250","Pejagalan|Penjaringan|14450","Penjaringan|Penjaringan|14440","Pluit|Penjaringan|14450","Rawa Badak Selatan|Koja|14230","Rawa Badak Utara|Koja|14230","Rorotan|Cilincing|14140","Semper Barat|Cilincing|14130","Semper Timur|Cilincing|14130","Sukapura|Cilincing|14140","Sungai Bambu|Tanjung Priok|14330","Sunter Agung|Tanjung Priok|14350","Sunter Jaya|Tanjung Priok|14360","Tanjung Priok|Tanjung Priok|14310","Tugu Selatan|Koja|14260","Tugu Utara|Koja|14260","Warakas|Tanjung Priok|14370"],"Jakarta Barat":["Angke|Tambora|11330","Cengkareng Barat|Cengkareng|11730","Cengkareng Timur|Cengkareng|11730","Duri Kepa|Kebon Jeruk|11510","Duri Kosambi|Cengkareng|11750","Duri Selatan|Tambora|11270","Duri Utara|Tambora|11270","Glodok|Taman Sari|11120","Grogol|Grogol Petamburan|11450","Jatipulo|Palmerah|11430","Jelambar Baru|Grogol Petamburan|11460","Jelambar|Grogol Petamburan|11460","Jembatan Besi|Tambora|11320","Jembatan Lima|Tambora|11250","Joglo|Kembangan|11640","Kali Anyar|Tambora|11310","Kalideres|Kalideres|11840","Kamal|Kalideres|11810","Kapuk|Cengkareng|11720","Keagungan|Taman Sari|11130","Kebon Jeruk|Kebon Jeruk|11530","Kedaung Kali Angke|Cengkareng|11710","Kedoya Selatan|Kebon Jeruk|11520","Kedoya Utara|Kebon Jeruk|11520","Kelapa Dua|Kebon Jeruk|11550","Kemanggisan|Palmerah|11480","Kembangan Selatan|Kembangan|11610","Kembangan Utara|Kembangan|11610","Kota Bambu Selatan|Palmerah|11420","Kota Bambu Utara|Palmerah|11420","Krendang|Tambora|11260","Krukut|Taman Sari|11140","Mangga Besar|Taman Sari|11180","Maphar|Taman Sari|11160","Meruya Selatan|Kembangan|11650","Meruya Utara|Kembangan|11620","Palmerah|Palmerah|11480","Pegadungan|Kalideres|11830","Pekojan|Tambora|11240","Pinangsia|Taman Sari|11110","Rawa Buaya|Cengkareng|11740","Roa Malaka|Tambora|11230","Semanan|Kalideres|11850","Slipi|Palmerah|11410","Srengseng|Kembangan|11630","Sukabumi Selatan|Kebon Jeruk|11560","Sukabumi Utara|Kebon Jeruk|11540","Taman Sari|Taman Sari|11150","Tambora|Tambora|11220","Tanah Sereal|Tambora|11210","Tangki|Taman Sari|11170","Tanjung Duren Selatan|Grogol Petamburan|11470","Tanjung Duren Utara|Grogol Petamburan|11470","Tegal Alur|Kalideres|11820","Tomang|Grogol Petamburan|11440","Wijaya Kusuma|Grogol Petamburan|11460"],"Jakarta Timur":["Balekambang|Kramat Jati|13530","Bali Mester|Jatinegara|13310","Bambu Apus|Cipayung|13890","Baru|Pasar Rebo|13780","Batuampar|Kramat Jati|13520","Bidaracina|Jatinegara|13330","Cakung Barat|Cakung|13910","Cakung Timur|Cakung|13910","Cawang|Kramat Jati|13630","Ceger|Cipayung|13820","Cibubur|Ciracas|13720","Cijantung|Pasar Rebo|13770","Cilangkap|Cipayung|13870","Cililitan|Kramat Jati|13640","Cipayung|Cipayung|13840","Cipinang Besar Selatan|Jatinegara|13410","Cipinang Besar Utara|Jatinegara|13410","Cipinang Cempedak|Jatinegara|13340","Cipinang Melayu|Makasar|13620","Cipinang Muara|Jatinegara|13420","Cipinang|Pulo Gadung|13240","Ciracas|Ciracas|13740","Dukuh|Kramat Jati|13550","Duren Sawit|Duren Sawit|13440","Gedong|Pasar Rebo|13760","Halim Perdana Kusumah|Makasar|13610","Jati|Pulo Gadung|13220","Jatinegara Kaum|Pulo Gadung|13250","Jatinegara|Cakung|13930","Kalisari|Pasar Rebo|13790","Kampung Melayu|Jatinegara|13320","Kampung Tengah|Kramat Jati|13540","Kayu Manis|Matraman|13130","Kayu Putih|Pulo Gadung|13210","Kebon Manggis|Matraman|13150","Kebon Pala|Makasar|13650","Kelapa Dua Wetan|Ciracas|13730","Klender|Duren Sawit|13470","Kramat Jati|Kramat Jati|13510","Lubang Buaya|Cipayung|13810","Makasar|Makasar|13570","Malaka Jaya|Duren Sawit|13460","Malaka Sari|Duren Sawit|13460","Munjul|Cipayung|13850","Pal Meriam|Matraman|13140","Pekayon|Pasar Rebo|13710","Penggilingan|Cakung|13940","Pinang Ranti|Makasar|13560","Pisangan Baru|Matraman|13110","Pisangan Timur|Pulo Gadung|13230","Pondok Bambu|Duren Sawit|13430","Pondok Kelapa|Duren Sawit|13450","Pondok Kopi|Duren Sawit|13460","Pondok Rangon|Cipayung|13860","Pulo Gadung|Pulo Gadung|13260","Pulo Gebang|Cakung|13950","Rambutan|Ciracas|13830","Rawa Bunga|Jatinegara|13350","Rawa Terate|Cakung|13920","Rawamangun|Pulo Gadung|13220","Setu|Cipayung|13880","Susukan|Ciracas|13750","Ujung Menteng|Cakung|13960","Utan Kayu Selatan|Matraman|13120","Utan Kayu Utara|Matraman|13120"],"Jakarta Selatan":["Bangka|Mampang Prapatan|12730","Bintaro|Pesanggrahan|12330","Bukit Duri|Tebet|12840","Ciganjur|Jagakarsa|12630","Cikoko|Pancoran|12770","Cilandak Barat|Cilandak|12430","Cilandak Timur|Pasar Minggu|12560","Cipedak|Jagakarsa|12630","Cipete Selatan|Cilandak|12410","Cipete Utara|Kebayoran Baru|12150","Cipulir|Kebayoran Lama|12230","Duren Tiga|Pancoran|12760","Gandaria Selatan|Cilandak|12420","Gandaria Utara|Kebayoran Baru|12140","Grogol Selatan|Kebayoran Lama|12220","Grogol Utara|Kebayoran Lama|12210","Guntur|Setia Budi|12980","Gunung|Kebayoran Baru|12120","Jagakarsa|Jagakarsa|12620","Jati Padang|Pasar Minggu|12540","Kalibata|Pancoran|12740","Karet Kuningan|Setia Budi|12940","Karet Semanggi|Setia Budi|12930","Karet|Setia Budi|12920","Kebagusan|Pasar Minggu|12520","Kebayoran Lama Selatan|Kebayoran Lama|12240","Kebayoran Lama Utara|Kebayoran Lama|12240","Kebon Baru|Tebet|12830","Kramat Pela|Kebayoran Baru|12130","Kuningan Barat|Mampang Prapatan|12710","Kuningan Timur|Setia Budi|12950","Lebak Bulus|Cilandak|12440","Lenteng Agung|Jagakarsa|12630","Mampang Prapatan|Mampang Prapatan|12790","Manggarai Selatan|Tebet|12860","Manggarai|Tebet|12850","Melawai|Kebayoran Baru|12160","Menteng Atas|Setia Budi|12960","Menteng Dalam|Tebet|12870","Pancoran|Pancoran|12780","Pasar Manggis|Setia Budi|12970","Pasar Minggu|Pasar Minggu|12520","Pejaten Barat|Pasar Minggu|12510","Pejaten Timur|Pasar Minggu|12510","Pela Mampang|Mampang Prapatan|12720","Pengadegan|Pancoran|12770","Pesanggrahan|Pesanggrahan|12320","Petogogan|Kebayoran Baru|12170","Petukangan Selatan|Pesanggrahan|12270","Petukangan Utara|Pesanggrahan|12260","Pondok Labu|Cilandak|12450","Pondok Pinang|Kebayoran Lama|12310","Pulo|Kebayoran Baru|12160","Ragunan|Pasar Minggu|12550","Rawa Barat|Kebayoran Baru|12180","Rawa Jati|Pancoran|12750","Selong|Kebayoran Baru|12110","Senayan|Kebayoran Baru|12190","Setiabudi|Setia Budi|12910","Srengseng Sawah|Jagakarsa|12640","Tanjung Barat|Jagakarsa|12530","Tebet Barat|Tebet|12810","Tebet Timur|Tebet|12820","Tegal Parang|Mampang Prapatan|12790","Ulujami|Pesanggrahan|12250"],"Jakarta Pusat":["Bendungan Hilir|Tanah Abang|10210","Bungur|Senen|10460","Cempaka Baru|Kemayoran|10640","Cempaka Putih Barat|Cempaka Putih|10520","Cempaka Putih Timur|Cempaka Putih|10510","Cideng|Gambir|10150","Cikini|Menteng|10330","Duri Pulo|Gambir|10140","Galur|Johar Baru|10530","Gambir|Gambir|10110","Gelora|Tanah Abang|10270","Gondangdia|Menteng|10350","Gunung Sahari Selatan|Kemayoran|10610","Gunung Sahari Utara|Sawah Besar|10720","Harapan Mulya|Kemayoran|10640","Johar Baru|Johar Baru|10560","Kampung Bali|Tanah Abang|10250","Kampung Rawa|Johar Baru|10550","Karang Anyar|Sawah Besar|10740","Karet Tengsin|Tanah Abang|10220","Kartini|Sawah Besar|10750","Kebon Kacang|Tanah Abang|10240","Kebon Kelapa|Gambir|10120","Kebon Kosong|Kemayoran|10630","Kebon Melati|Tanah Abang|10230","Kebon Sirih|Menteng|10340","Kemayoran|Kemayoran|10620","Kenari|Senen|10430","Kramat|Senen|10450","Kwitang|Senen|10420","Mangga Dua Selatan|Sawah Besar|10730","Menteng|Menteng|10310","Pasar Baru|Sawah Besar|10710","Paseban|Senen|10440","Pegangsaan|Menteng|10320","Petamburan|Tanah Abang|10260","Petojo Selatan|Gambir|10160","Petojo Utara|Gambir|10130","Rawasari|Cempaka Putih|10570","Senen|Senen|10410","Serdang|Kemayoran|10650","Sumur Batu|Kemayoran|10640","Tanah Tinggi|Johar Baru|10540","Utan Panjang|Kemayoran|10650"],"Tangerang Selatan":["Babakan|Setu|15315","Bakti Jaya|Setu|15315","Bambu Apus|Pamulang|15415","Benda Baru|Pamulang|15418","Buaran|Serpong|15310","Cempaka Putih|Ciputat Timur|15412","Ciater|Serpong|15310","Cilenggang|Serpong|15310","Cipayung|Ciputat|15411","Ciputat|Ciputat|15411","Cireundeu|Ciputat Timur|15419","Jelupang|Serpong Utara|15323","Jombang|Ciputat|15414","Jurang Mangu Barat|Pondok Aren|15223","Jurang Mangu Timur|Pondok Aren|15222","Kademangan|Setu|15313","Kedaung|Pamulang|15415","Kranggan|Setu|15312","Lengkong Gudang Timur|Serpong|15321","Lengkong Gudang|Serpong|15321","Lengkong Karya|Serpong Utara|15320","Lengkong Wetan|Serpong|15322","Muncul|Setu|15314","Paku Jaya|Serpong Utara|15324","Pakualam|Serpong Utara|15320","Pakulonan|Serpong Utara|15325","Pamulang Barat|Pamulang|15417","Pamulang Timur|Pamulang|15417","Perigi Baru|Pondok Aren|15228","Perigi Lama|Pondok Aren|15227","Pisangan|Ciputat Timur|15419","Pondok Aren|Pondok Aren|15224","Pondok Benda|Pamulang|15416","Pondok Betung|Pondok Aren|15221","Pondok Cabe Ilir|Pamulang|15418","Pondok Cabe Udik|Pamulang|15418","Pondok Jagung Timur|Serpong Utara|15326","Pondok Jagung|Serpong Utara|15326","Pondok Jaya|Pondok Aren|15220","Pondok Kacang Barat|Pondok Aren|15226","Pondok Kacang Timur|Pondok Aren|15226","Pondok Karya|Pondok Aren|15225","Pondok Pucung|Pondok Aren|15229","Pondok Ranji|Ciputat Timur|15412","Rawa Buntu|Serpong|15318","Rawa Mekar Jaya|Serpong|15310","Rempoa|Ciputat Timur|15412","Rengas|Ciputat Timur|15412","Sarua|Ciputat|15414","Sarua Indah|Ciputat|15414","Sawah Baru|Ciputat|15413","Sawah Lama|Ciputat|15413","Serpong|Serpong|15311","Setu|Setu|15314"]};
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i];}for(j=1;j<=n;j++){d[0][j]=j;}
+  for(i=1;i<=m;i++){for(j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));}}return d[m][n];}
+function tc(s){return s.toLowerCase().replace(/(^|[\s\-'])([a-z])/g,function(_,a,b){return a+b.toUpperCase();});}
+function nk(s){return String(s||"").toLowerCase().replace(/[^a-z]/g,"");}
+var KELX=null;
+function kelIndex(){
+  if(KELX){return KELX;}KELX={};
+  Object.keys(KELT).forEach(function(k){KELX[k]=KELT[k].map(function(s){var p=s.split("|");return {kel:p[0],kec:p[1],pos:p[2],kota:k,kk:nk(p[0]),ck:nk(p[1])};});});
+  return KELX;
+}
+function pick(list,kk,ck){
+  var i,best=null,bd=99,d;
+  for(i=0;i<list.length;i++){if(list[i].kk===kk&&(!ck||lev(ck,list[i].ck)<=2)){return list[i];}}
+  for(i=0;i<list.length;i++){if(list[i].kk===kk){return list[i];}}
+  if(kk.length>=5&&ck){for(i=0;i<list.length;i++){if(lev(ck,list[i].ck)<=2&&(list[i].kk.indexOf(kk)===0||kk.indexOf(list[i].kk)===0)){return {kel:list[i].kel,kec:list[i].kec,pos:list[i].pos,kota:list[i].kota,kk:kk,ck:list[i].ck,alamat:1};}}}
+  if(kk.length>=5){for(i=0;i<list.length;i++){d=lev(kk,list[i].kk)+(ck&&lev(ck,list[i].ck)>2?2:0);if(d<bd){bd=d;best=list[i];}}}
+  return bd<=2?best:null;
+}
+function findKel(name,kota,kec){
+  var X=kelIndex(),kk=nk(name),ck=nk(kec),h=X[kota]?pick(X[kota],kk,ck):null,k;
+  if(!h){for(k in X){if(k!==kota){h=pick(X[k],kk,ck);if(h&&h.kk===kk){break;}h=null;}}}
+  return h;
+}
+function cariTeks(t,kota,kec){
+  var X=kelIndex(),L=X[kota]||[],tk=nk(t),ck=nk(kec),i,best=null;
+  for(i=0;i<L.length;i++){
+    if(L[i].kk.length>=6&&tk.indexOf(L[i].kk)>=0&&(!ck||lev(ck,L[i].ck)<=2)){if(!best||L[i].kk.length>best.kk.length){best=L[i];}}
+  }
+  return best;
+}
+function cariKec(kec,kota){
+  var X=kelIndex(),L=X[kota]||[],ck=nk(kec),i;
+  for(i=0;i<L.length;i++){if(L[i].ck===ck){return L[i].kec;}}
+  for(i=0;i<L.length;i++){if(lev(ck,L[i].ck)<=1){return L[i].kec;}}
+  return null;
+}
+function posKec(kec,kota){
+  var L=kelIndex()[kota]||[],c={},i,best="-",n=0;
+  for(i=0;i<L.length;i++){if(L[i].kec===kec){c[L[i].pos]=(c[L[i].pos]||0)+1;}}
+  for(i in c){if(c[i]>n){n=c[i];best=i;}}
+  return best;
+}
+function wilayah(addr,nama,kota){
+  var a=(addr||"").replace(/\s+/g," "),t=(nama||"")+" "+a,kel=null,kec=null,m,hit=null,pos=null;
+  m=a.match(/kode\s*pos\s*:?\s*(\d{5})/i);if(m){pos=m[1];}else{m=a.match(/[,\s](1[0-6]\d{3})\s*\.?\s*$/);if(m){pos=m[1];}}
+  m=a.match(/Kel(?:urahan|urhan|uarahan)?\.?\s*:?\s+([A-Za-z' ]+?)(?:\s*[,.;(]|\s+Kec|\s+Kota|\s+Jakarta|\s+Tangerang|\s+Prov|\s+RT|\s+Banten|$)/i);if(m){kel=m[1].trim();}
+  m=a.match(/Kec(?:amatan)?\.?\s*:?\s+([A-Za-z' ]+?)(?:\s*[,.;(]|\s+Kel|\s+Kota|\s+Kotamadya|\s+Jakarta|\s+Tangerang|\s+Prov|\s+RT|\s+Banten|$)/i);if(m){kec=m[1].trim();}
+  if(kel){hit=findKel(kel,kota,kec);}
+  if(!hit){
+    if(/bellagio/i.test(t)){hit=findKel("Kuningan Timur","Jakarta Selatan");}
+    else if(/bellezza|permata hijau/i.test(t)){hit=findKel("Grogol Utara","Jakarta Selatan");}
+    else if(/rasuna/i.test(t)){hit=findKel("Menteng Atas","Jakarta Selatan");}
+    else if(/green garden/i.test(t)){hit=findKel("Kedoya Utara","Jakarta Barat");}
+  }
+  if(!hit&&!kel){hit=cariTeks(t,kota,kec);}
+  if(hit){return {kel:hit.alamat&&kel?tc(kel):hit.kel,kec:hit.kec,pos:pos||hit.pos};}
+  var kc=kec?(cariKec(kec,kota)||tc(kec)):"-";
+  return {kel:kel?tc(kel):"-",kec:kc,pos:pos||posKec(kc,kota)};
+}
+function jenis(d,barangs){
+  var jb=(barangs[0]&&barangs[0].jenisBarang&&barangs[0].jenisBarang.nama)||"";
+  var t=(d.namaLotLelang||"")+" "+barangs.map(function(b){return (b.alamat||"")+" "+(b.buktiKepemilikan||"");}).join(" ");
+  if(/apartemen|apartment|rumah susun|rusun|sarusun|\bsrs\b|shmsrs|shmasrs|shmars/i.test(t)){
+    if(/\boffice\b|kantor|ruko|rukan|kios|toko|gudang|pabrik/i.test(t)&&!/apartemen|apartment/i.test(t)){return "Komersial";}
+    return "Apartemen";}
+  if(/\boffice\b|kantor|ruko|rukan|kios|toko|gudang|pabrik|komersial/i.test(t)){return "Komersial";}
+  if(/^tanah$/i.test(jb.trim())){return "Tanah";}
+  if(/tanah/i.test(jb)||/bangunan/i.test(jb)){return "Rumah";}
+  return "Lainnya";
+}
+function sertifikat(barangs){
+  var seen=[],i,s,m;
+  for(i=0;i<barangs.length;i++){
+    s=(barangs[i].buktiKepemilikan||"").toUpperCase().replace(/\s+/g," ");
+    if(/SHM\s?A?R?S?RS|SHMSRS|SHMASRS|SHMARS|SHM SRS|SRS/.test(s)){m="SHM SRS";}
+    else if(/SHGB/.test(s)){m="SHGB";}
+    else if(/\bHGB\b/.test(s)){m="HGB";}
+    else if(/\bHGU\b/.test(s)){m="HGU";}
+    else if(/\bHP\b/.test(s)){m="HP";}
+    else if(/SHM/.test(s)){m="SHM";}
+    else if(/GIRIK|LETTER C/.test(s)){m="Girik";}
+    else if(/AJB/.test(s)){m="AJB";}
+    else{m=null;}
+    if(m&&seen.indexOf(m)<0){seen.push(m);}
+  }
+  return seen.length?seen.join(", "):"-";
+}
+function fmtLuas(n){var r=Math.round(n*100)/100;return String(r).replace(".",D[LANG].dc);}
+function rp(n){return "Rp"+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,D[LANG].th);}
+function tgl(iso){var y=+iso.slice(0,4),m=+iso.slice(5,7),d=+iso.slice(8,10);return d+" "+D[LANG].M[m-1]+" "+y;}
+function jam(iso){return iso.slice(11,13)+D[LANG].ts+iso.slice(14,16);}
+function fdp(r){return tgl(r.dpI);}
+function fbl(r){return tgl(r.blI)+" "+jam(r.blI);}
+function hariWIB(){var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());return p;}
+function selisih(isoDate,today){var a=Date.UTC(+isoDate.slice(0,4),+isoDate.slice(5,7)-1,+isoDate.slice(8,10));var b=Date.UTC(+today.slice(0,4),+today.slice(5,7)-1,+today.slice(8,10));return Math.round((a-b)/86400000);}
+function stampWIB(when){when=when||new Date();var p=new Intl.DateTimeFormat(D[LANG].loc,{timeZone:"Asia/Jakarta",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(when);return p+" WIB";}
+
+async function getJSON(u){var r=await fetch(u);if(!r.ok){throw new Error("HTTP "+r.status);}return r.json();}
+async function pool(items,n,fn){var res=new Array(items.length),i=0;
+  async function w(){while(i<items.length){var k=i++;res[k]=await fn(items[k],k);}}
+  var ws=[],j;for(j=0;j<n;j++){ws.push(w());}await Promise.all(ws);return res;}
+
+var $=function(id){return document.getElementById(id);};
+var ROWS=[];
+var STAT={k:"idle",a:null,err:false};
+function drawSt(){
+  var e=$("st"),s;
+  if(STAT.k==="done"){var a=STAT.a;s=t("done",{n:a.n,t:stampWIB(a.when)});if(a.total!==a.n){s+=t("mism",{x:a.total});}if(a.gagal){s+=t("fail",{g:a.gagal});}}
+  else{s=t(STAT.k,STAT.a);}
+  e.textContent=s;e.className="status"+(STAT.err?" err":"");
+}
+function S(k,a,err){STAT={k:k,a:a||null,err:!!err};drawSt();}
+function prog(p){$("pg").style.display=p==null?"none":"block";if(p!=null){$("pgi").style.width=Math.round(p*100)+"%";}}
+
+async function ambil(){
+  var btn=$("go");btn.disabled=true;$("xl").disabled=true;ROWS=[];
+  $("tw").style.display="none";$("none").style.display="none";$("sum").style.display="none";$("tools").hidden=true;$("tb").textContent="";
+  prog(0);S("fl");
+  try{
+    var first=await getJSON(listUrl(1)),all=first.data.slice(),tp=first.totalPage||1,p,seen={},lots=[];
+    for(p=2;p<=tp;p++){var j=await getJSON(listUrl(p));all=all.concat(j.data);}
+    all.forEach(function(l){if(!seen[l.lotLelangId]){seen[l.lotLelangId]=1;lots.push(l);}});
+    var total=first.totalItem,done=0,gagal=0,today=hariWIB();
+    S("fd",{d:0,n:lots.length});
+    var det=await pool(lots,6,async function(l){
+      var out=null,t;
+      for(t=0;t<2&&!out;t++){try{out=(await getJSON(API+"info/"+l.lotLelangId)).data;}catch(e){out=null;}}
+      done++;prog(done/lots.length);S("fd",{d:done,n:lots.length});
+      if(!out){gagal++;}return out;});
+    lots.forEach(function(l,i){
+      var d=det[i],bs=(d&&d.content&&d.content.barangs)||[],kt=kotaNama(l.namaLokasi),w=wilayah(bs.map(function(b){return b.alamat;}).join(" "),l.namaLotLelang,kt);
+      var luas=0;bs.forEach(function(b){var v=parseFloat(String(b.luas||"").replace(",","."));if(!isNaN(v)){luas+=v;}});
+      var nl=+l.nilaiLimit,sl=l.tglSelesaiLelang;
+      ROWS.push({jenis:d?jenis(d,bs):"-",kota:kt,kel:w.kel,kec:w.kec,pos:w.pos,luas:bs.length?luas:null,uj:+l.uangJaminan,nl:nl,est:Math.round(nl*102/100),
+        dpI:l.tanggalBatasJaminan,dpTs:Date.parse(l.tanggalBatasJaminan),blI:sl,blTs:Date.parse(sl),sisa:selisih(sl.slice(0,10),today),sert:d?sertifikat(bs):"-",
+        url:"https://lelang.go.id/kpknl/"+l.unitKerjaId+"/detail-auction/"+l.lotLelangId});
+    });
+    ROWS.sort(function(a,b){return b.nl-a.nl;});
+    buildTools();render();
+    S("done",{n:ROWS.length,total:total,gagal:gagal,when:new Date()},total!==ROWS.length||gagal>0);$("xl").disabled=false;
+  }catch(e){
+    S("err",{m:e.message},true);
+  }
+  prog(null);btn.disabled=false;
+}
+
+function td(tr,txt,cls,label){var c=document.createElement("td");c.textContent=txt;if(cls){c.className=cls;}c.setAttribute("data-l",label);tr.appendChild(c);return c;}
+var VIEW=[];
+function newST(){return {k:"nl",d:-1,q:"",kota:"Jakarta Selatan",kec:"",sisa:"",min:"",max:"",jenis:{}};}
+var ST=newST();
+var DEFDIR={nl:-1,uj:-1,est:-1,luas:-1};
+var SKEY={dp:"dpTs",bl:"blTs"};
+function view(){
+  var q=ST.q.trim().toLowerCase(),has=Object.keys(ST.jenis).length,key=SKEY[ST.k]||ST.k,d=ST.d;
+  var v=ROWS.filter(function(r){
+    if(has&&!ST.jenis[r.jenis]){return false;}
+    if(ST.kota&&r.kota!==ST.kota){return false;}
+    if(ST.kec&&r.kec!==ST.kec){return false;}
+    if(ST.sisa!==""&&r.sisa>+ST.sisa){return false;}
+    if(ST.min!==""&&r.nl<+ST.min*1e6){return false;}
+    if(ST.max!==""&&r.nl>+ST.max*1e6){return false;}
+    if(q&&(r.kel+" "+r.kec).toLowerCase().indexOf(q)<0){return false;}
+    return true;});
+  v.sort(function(a,b){
+    var x=a[key],y=b[key],c;
+    if(x==null){x=-1;}if(y==null){y=-1;}
+    c=(typeof x==="number"&&typeof y==="number")?(x-y):String(x).localeCompare(String(y),"id");
+    c=c*d;if(c===0){c=b.nl-a.nl;}return c;});
+  return v;
+}
+function render(){
+  VIEW=view();var tb=$("tb");tb.textContent="";
+  VIEW.forEach(function(r,i){
+    var tr=document.createElement("tr");
+    td(tr,String(i+1),"n",t("h_no"));td(tr,jl(r.jenis),"",t("h_jenis"));td(tr,cl(r.kota),"",t("h_kota"));td(tr,r.kel,"",t("h_kel"));td(tr,r.kec,"",t("h_kec"));td(tr,r.pos,"",t("h_pos"));
+    td(tr,r.luas==null?"-":fmtLuas(r.luas),"n",t("h_luas"));td(tr,rp(r.uj),"n",t("h_uj"));td(tr,rp(r.nl),"n big",t("h_nl"));td(tr,rp(r.est),"n",t("h_est"));
+    td(tr,fdp(r),"",t("h_dp"));td(tr,fbl(r),"",t("h_bl"));
+    var c=td(tr,"","n",t("h_sisa")),s=document.createElement("span");s.className="pill"+(r.sisa<=2?" soon":(r.sisa<=7?" mid":""));s.textContent=String(r.sisa);c.appendChild(s);
+    td(tr,r.sert,"",t("h_sert"));
+    var lc=td(tr,"","",t("h_link")),a=document.createElement("a");a.href=r.url;a.target="_blank";a.rel="noopener";a.textContent="Link "+(i+1);lc.appendChild(a);
+    tb.appendChild(tr);
+  });
+  var cnt={};VIEW.forEach(function(r){cnt[r.jenis]=(cnt[r.jenis]||0)+1;});
+  var near=VIEW.filter(function(r){return r.sisa<=2;}).length,sm=$("sum");sm.textContent="";
+  function chip(lbl,v){var s=document.createElement("span");s.appendChild(document.createTextNode(lbl+" "));var b=document.createElement("b");b.textContent=String(v);s.appendChild(b);sm.appendChild(s);}
+  chip(t("shown"),VIEW.length+" "+t("of")+" "+ROWS.length);Object.keys(cnt).forEach(function(k){chip(jl(k),cnt[k]);});chip(t("end2"),near);
+  sm.style.display="flex";$("tools").hidden=false;
+  $("tw").style.display=VIEW.length?"block":"none";$("none").style.display=VIEW.length?"none":"block";
+  
+  document.querySelectorAll("th[data-k]").forEach(function(t){var on=t.getAttribute("data-k")===ST.k;t.className=(t.className.replace(/\s?(asc|desc)/g,""))+(on?(ST.d<0?" desc":" asc"):"");t.setAttribute("aria-sort",on?(ST.d<0?"descending":"ascending"):"none");});
+  $("sk").value=ST.k;$("sd").textContent=ST.d<0?t("desc_"):t("asc_");
+}
+function refresh(){render();}
+function setSort(k,toggle){if(ST.k===k&&toggle){ST.d=-ST.d;}else{ST.k=k;ST.d=DEFDIR[k]||1;}refresh();}
+function fillSelect(sel,first,vals,cur,lab){
+  sel.textContent="";var o=document.createElement("option");o.value="";o.textContent=first;sel.appendChild(o);
+  vals.forEach(function(k){var e=document.createElement("option");e.value=k;e.textContent=lab?lab(k):k;sel.appendChild(e);});
+  sel.value=vals.indexOf(cur)>=0?cur:"";return sel.value;
+}
+function buildKec(){
+  var kecs={};ROWS.forEach(function(r){if(!ST.kota||r.kota===ST.kota){kecs[r.kec]=1;}});
+  ST.kec=fillSelect($("fkec"),t("all_kec"),Object.keys(kecs).sort(),ST.kec);
+}
+function buildTools(){
+  var kt={},jn={};ROWS.forEach(function(r){kt[r.kota]=1;jn[r.jenis]=1;});
+  ST.kota=fillSelect($("fkota"),t("all_city"),Object.keys(kt).sort(),ST.kota,cl);
+  buildKec();
+  var box=$("fjenis");box.textContent="";
+  Object.keys(jn).sort().forEach(function(j){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=jl(j);b.setAttribute("aria-pressed",ST.jenis[j]?"true":"false");
+    b.addEventListener("click",function(){if(ST.jenis[j]){delete ST.jenis[j];}else{ST.jenis[j]=1;}b.setAttribute("aria-pressed",ST.jenis[j]?"true":"false");refresh();});
+    box.appendChild(b);});
+  Object.keys(ST.jenis).forEach(function(j){if(!jn[j]){delete ST.jenis[j];}});
+}
+function wireTools(){
+  $("q").addEventListener("input",function(e){ST.q=e.target.value;refresh();});
+  $("fkota").addEventListener("change",function(e){ST.kota=e.target.value;ST.kec="";buildKec();refresh();});
+  $("fkec").addEventListener("change",function(e){ST.kec=e.target.value;refresh();});
+  $("fsisa").addEventListener("change",function(e){ST.sisa=e.target.value;refresh();});
+  $("fmin").addEventListener("input",function(e){ST.min=e.target.value;refresh();});
+  $("fmax").addEventListener("input",function(e){ST.max=e.target.value;refresh();});
+  $("sk").addEventListener("change",function(e){setSort(e.target.value,false);});
+  $("sd").addEventListener("click",function(){ST.d=-ST.d;refresh();});
+  $("rs").addEventListener("click",function(){
+    ST=newST();$("q").value="";$("fsisa").value="";$("fmin").value="";$("fmax").value="";
+    buildTools();refresh();});
+  document.querySelectorAll("th[data-k]").forEach(function(t){t.addEventListener("click",function(){setSort(t.getAttribute("data-k"),true);});});
+}
+function csvEsc(v){v=String(v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function headRow(){return ["h_no","h_jenis","h_kota","h_kel","h_kec","h_pos","h_luas","h_uj","h_nl","h_est","h_dp","h_bl","h_sisa","h_sert","h_link"].map(function(k){return t(k);});}
+function unduh(blob,name){var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1500);}
+function loadXLSX(){return new Promise(function(ok,no){if(window.XLSX){ok(window.XLSX);return;}var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=function(){ok(window.XLSX);};s.onerror=function(){no(new Error("xlsx"));};document.head.appendChild(s);});}
+async function excel(){
+  var name=t("file")+hariWIB()+".xlsx";
+  try{
+    var X=await loadXLSX(),aoa=[headRow()];
+    VIEW.forEach(function(r,i){aoa.push([i+1,jl(r.jenis),cl(r.kota),r.kel,r.kec,r.pos,r.luas==null?"-":Math.round(r.luas*100)/100,r.uj,r.nl,r.est,fdp(r),fbl(r),r.sisa,r.sert,"Link "+(i+1)]);});
+    var ws=X.utils.aoa_to_sheet(aoa);
+    VIEW.forEach(function(r,i){var n=i+2;
+      ws["O"+n].l={Target:r.url,Tooltip:"lelang.go.id"};
+      ["H","I","J"].forEach(function(c){ws[c+n].z='"Rp"#,##0';});});
+    ws["!cols"]=[5,11,18,22,18,9,10,16,16,18,13,18,9,11,9].map(function(w){return {wch:w};});
+    ws["!freeze"]={xSplit:0,ySplit:1};
+    var wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,t("sheet"));
+    var out=X.write(wb,{bookType:"xlsx",type:"array"});
+    unduh(new Blob([out],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),name);
+  }catch(e){
+    var lines=[headRow().map(csvEsc).join(";")];
+    VIEW.forEach(function(r,i){lines.push([i+1,jl(r.jenis),cl(r.kota),r.kel,r.kec,r.pos,r.luas==null?"-":fmtLuas(r.luas),r.uj,r.nl,r.est,fdp(r),fbl(r),r.sisa,r.sert,r.url].map(csvEsc).join(";"));});
+    unduh(new Blob(["﻿"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}),name.replace(".xlsx",".csv"));
+    S("csv",null,true);
+  }
+}
+function applyLang(simpan){
+  var d=D[LANG];document.documentElement.lang=LANG;document.title=d.title;
+  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.getAttribute("data-i"));});
+  document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.getAttribute("data-ph"));});
+  document.querySelectorAll("[data-al]").forEach(function(e){var k=e.getAttribute("data-al");e.setAttribute("aria-label",k==="dir"?t("dir"):t(k));});
+  $("theme").setAttribute("aria-label",t("theme"));$("theme").title=t("theme");$("lang").setAttribute("aria-label",t("lang"));$("lang").title=t("lang");
+  document.querySelectorAll("#lang span").forEach(function(s){s.className=s.getAttribute("data-l")===LANG?"on":"";});
+  drawSt();
+  if(ROWS.length){buildTools();render();}else{$("sd").textContent=ST.d<0?t("desc_"):t("asc_");}
+  if(simpan){try{localStorage.setItem("bahasa-lelang",LANG);}catch(e){}}
+}
+function setTema(t,simpan){
+  document.documentElement.setAttribute("data-theme",t);
+  $("theme").setAttribute("aria-checked",t==="dark"?"true":"false");
+  if(simpan){try{localStorage.setItem("tema-lelang",t);}catch(e){}}
+}
+(function(){var t=null;try{t=localStorage.getItem("tema-lelang");}catch(e){}
+  if(t!=="light"&&t!=="dark"){t="dark";}
+  setTema(t,false);})();
+(function(){var l=null;try{l=localStorage.getItem("bahasa-lelang");}catch(e){}if(l==="id"||l==="en"){LANG=l;}})();
+$("lang").addEventListener("click",function(){LANG=LANG==="en"?"id":"en";applyLang(true);});
+$("theme").addEventListener("click",function(){setTema(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark",true);});
+wireTools();
+applyLang(false);
+$("go").addEventListener("click",ambil);
+$("xl").addEventListener("click",excel);
+})();
+</script>
+</body>
+</html>
