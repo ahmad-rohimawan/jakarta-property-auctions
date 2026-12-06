@@ -32,4 +32,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Related source (credit)
+
+- [edwin/database-kodepos-seluruh-indonesia](https://github.com/edwin/database-kodepos-seluruh-indonesia/): its README describes a postal code list from PT Pos Indonesia (August 2015) with 81,248 records. The Indonesia-Postal-Code dataset above also states 81,248 areas, so the two may share the same origin. This relationship is not verified. This project does not use code or data from that repository directly, and that repository has no license file.
+
 The upstream README points to BPS (Badan Pusat Statistik) and Pos Indonesia pages as references but does not state where its data comes from. This project does not claim ownership of, or an official source for, the underlying data. Postal codes shown here are inferred and may be incorrect.

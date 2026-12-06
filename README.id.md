@@ -55,7 +55,7 @@ Semuanya berjalan di browser. Halaman ini tidak punya server dan tidak memakai a
 Tidak berafiliasi dengan DJKN, KPKNL, atau lelang.go.id. Data adalah milik penerbit aslinya.
 
 ### Kredit
-Data kode pos: [pentagonal/Indonesia-Postal-Code](https://github.com/pentagonal/Indonesia-Postal-Code). Lisensinya ada di [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Dibuat bersama Claude (Anthropic).
+Data kode pos: [pentagonal/Indonesia-Postal-Code](https://github.com/pentagonal/Indonesia-Postal-Code). Lisensi dan sumber terkait, termasuk [edwin/database-kodepos-seluruh-indonesia](https://github.com/edwin/database-kodepos-seluruh-indonesia/), ada di [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Dibuat bersama Claude (Anthropic).
 
 ### Lisensi
 MIT. Lihat [LICENSE](LICENSE).

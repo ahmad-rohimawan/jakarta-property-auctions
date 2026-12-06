@@ -63,7 +63,7 @@ Engineering notes, for the curious:
 Not affiliated with, endorsed by, or connected to DJKN, KPKNL or lelang.go.id. Data belongs to its original publisher.
 
 ### Credits
-Postal-code data: [pentagonal/Indonesia-Postal-Code](https://github.com/pentagonal/Indonesia-Postal-Code). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the license. Built together with Claude (Anthropic).
+Postal-code data: [pentagonal/Indonesia-Postal-Code](https://github.com/pentagonal/Indonesia-Postal-Code). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the license and related sources, including [edwin/database-kodepos-seluruh-indonesia](https://github.com/edwin/database-kodepos-seluruh-indonesia/). Built together with Claude (Anthropic).
 
 ### License
 MIT. See [LICENSE](LICENSE).
