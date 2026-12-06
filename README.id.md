@@ -1,6 +1,6 @@
 # Lelang Properti Jakarta & Tangerang Selatan
 
-**Dasbor satu berkas tanpa server yang mengubah katalog lelang publik lelang.go.id menjadi tabel yang rapi, bisa difilter, dan siap diekspor ke Excel.**
+**Dasbor satu berkas tanpa server yang mengubah katalog lelang publik [lelang.go.id](https://lelang.go.id/) menjadi tabel yang rapi, bisa difilter, dan siap diekspor ke Excel.**
 
 [English](README.md) · **Bahasa Indonesia**
 

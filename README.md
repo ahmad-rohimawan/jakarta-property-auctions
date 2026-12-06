@@ -2,7 +2,7 @@
 
 **English** · [Bahasa Indonesia](README.id.md)
 
-**A single-file, zero-backend dashboard that turns the public lelang.go.id auction catalogue into a clean, filterable table, ready for Excel.**
+**A single-file, zero-backend dashboard that turns the public [lelang.go.id](https://lelang.go.id/) auction catalogue into a clean, filterable table, ready for Excel.**
 
 ![Dark theme, desktop](docs/screenshot-dark.png)
 

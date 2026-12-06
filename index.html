@@ -118,6 +118,7 @@ th.desc::after{content:" \2193"}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .sortbox label{white-space:nowrap}
+.hero p a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 .status.busy::before{content:"";display:inline-block;width:13px;height:13px;margin-right:9px;vertical-align:-2px;border:2px solid rgba(255,255,255,.28);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.status.busy::before{animation-duration:2.4s}}
@@ -486,6 +487,8 @@ async function excel(){
 function applyLang(simpan){
   var d=D[LANG];document.documentElement.lang=LANG;document.title=d.title;
   document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.getAttribute("data-i"));});
+  var dp=document.querySelector('[data-i="desc"]');
+  if(dp){var tx=dp.textContent,ix=tx.lastIndexOf("lelang.go.id");if(ix>-1){var a=document.createElement("a");a.href="https://lelang.go.id/";a.target="_blank";a.rel="noopener noreferrer";a.textContent="lelang.go.id";dp.textContent="";dp.appendChild(document.createTextNode(tx.slice(0,ix)));dp.appendChild(a);dp.appendChild(document.createTextNode(tx.slice(ix+12)));}}
   document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.getAttribute("data-ph"));});
   document.querySelectorAll("[data-al]").forEach(function(e){var k=e.getAttribute("data-al");e.setAttribute("aria-label",k==="dir"?t("dir"):t(k));});
   $("theme").setAttribute("aria-label",t("theme"));$("theme").title=t("theme");$("lang").setAttribute("aria-label",t("lang"));$("lang").title=t("lang");
