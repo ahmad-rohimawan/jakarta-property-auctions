@@ -1,18 +1,14 @@
-# Lelang Jakarta & South Tangerang
+# Jakarta & South Tangerang Property Auctions
 
 **A single-file, zero-backend dashboard that turns the public lelang.go.id auction catalogue into a clean, filterable table, ready for Excel.**
 
-[English](#english) · [Bahasa Indonesia](#bahasa-indonesia)
-
 ![Dark theme, desktop](docs/screenshot-dark.png)
 
-**[Open the live demo](https://ahmad-rohimawan.github.io/jakarta-property-auctions/)** · **[Buka demo langsung](https://ahmad-rohimawan.github.io/jakarta-property-auctions/)**
+**[Open the live demo](https://ahmad-rohimawan.github.io/jakarta-property-auctions/)**
 
 > Screenshots use sample data.
 
 ---
-
-## English
 
 ### About this project
 I don't come from a coding background. I built this by working with AI (Claude), one request at a time, to see whether someone without a programming career could ship something genuinely useful. Public auction data is open to everyone but awkward to use, and I wanted to make it easier for ordinary people to read, compare and decide for themselves. I'm using AI as a way to learn, build and make everyday processes simpler, and this repository is part of that learning journey. Feedback and suggestions are very welcome.
@@ -69,40 +65,3 @@ Postal-code data: [pentagonal/Indonesia-Postal-Code](https://github.com/pentagon
 
 ### License
 MIT. See [LICENSE](LICENSE).
-
----
-
-## Bahasa Indonesia
-
-### Tentang proyek ini
-Saya tidak punya latar belakang pemrograman. Proyek ini saya bangun bersama AI (Claude), satu permintaan demi satu permintaan, untuk membuktikan bahwa orang tanpa karier coding pun bisa membuat sesuatu yang benar-benar berguna. Data lelang publik terbuka untuk siapa saja tetapi sulit dipakai, dan saya ingin membuatnya lebih mudah dibaca dan dibandingkan oleh masyarakat umum. Saya memakai AI sebagai sarana belajar, berkarya, dan mempermudah hal-hal sehari-hari, dan repositori ini adalah bagian dari proses belajar itu. Masukan dan saran sangat saya harapkan.
-
-### Kenapa ada
-Memantau lelang aset di lelang.go.id berarti membuka lot satu per satu. Lokasi, uang jaminan, nilai limit, estimasi biaya, dan batas waktu tidak bisa dilihat berdampingan, dan tidak bisa diekspor. Halaman ini melakukannya dengan satu klik: pilih kota, urutkan, filter, unduh.
-
-### Fitur
-- **Satu klik.** Mengambil semua lot tanah, rumah, dan apartemen sampai Rp2 miliar di seluruh Jakarta dan Tangerang Selatan.
-- **Kolom rapi.** Jenis, kota, kelurahan, kecamatan, kode pos, luas (m²), uang jaminan, nilai limit, estimasi biaya, deadline DP, batas lelang, sisa hari, sertifikat, dan link langsung ke tiap lot.
-- **Estimasi biaya.** Nilai limit ditambah 2% (Bea Lelang).
-- **Filter dan urutan.** Kota, kecamatan, pencarian teks, rentang limit, rentang batas lelang, dan jenis. Semua kolom bisa diurutkan, header tabel tetap terlihat saat menggulir.
-- **Ekspor.** Unduh Excel (link bisa diklik, format rupiah), dengan cadangan CSV.
-- **Tema gelap dan terang**, **bahasa Indonesia dan English**, tampilan responsif dari HP sampai layar lebar.
-
-### Cara pakai
-1. Unduh `index.html` (atau buka demo langsungnya).
-2. Buka di browser biasa (Chrome, Edge, Safari, Firefox).
-3. Klik **Ambil data lelang**.
-
-Tanpa instalasi, tanpa server, tanpa akun.
-
-### Keterbatasan
-- **Tidak resmi.** Memakai API publik yang sama dengan yang dipakai situs lelang.go.id. Jika berubah, halaman bisa berhenti bekerja sampai diperbarui.
-- **Kode pos adalah hasil pencocokan**, bukan data resmi lot. Diambil dari alamat jika tertulis, jika tidak dari data Pos Indonesia berdasarkan kelurahan, dan bisa berbeda dengan kondisi terbaru. Lot tanpa kelurahan di alamat tertulis `-`.
-- **Estimasi biaya hanya perkiraan sederhana**, bukan penawaran resmi.
-- **Selalu verifikasi di lelang.go.id** sebelum menawar. Alat ini bukan nasihat keuangan atau hukum.
-
-### Penafian
-Tidak berafiliasi dengan DJKN, KPKNL, atau lelang.go.id. Data adalah milik penerbit aslinya.
-
-### Lisensi
-MIT. Lihat [LICENSE](LICENSE).
