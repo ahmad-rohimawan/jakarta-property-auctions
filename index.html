@@ -118,6 +118,9 @@ th.desc::after{content:" \2193"}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .sortbox label{white-space:nowrap}
+.status.busy::before{content:"";display:inline-block;width:13px;height:13px;margin-right:9px;vertical-align:-2px;border:2px solid rgba(255,255,255,.28);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.status.busy::before{animation-duration:2.4s}}
 </style>
 </head>
 <body>
@@ -336,7 +339,7 @@ function drawSt(){
   var e=$("st"),s;
   if(STAT.k==="done"){var a=STAT.a;s=t("done",{n:a.n,t:stampWIB(a.when)});if(a.total!==a.n){s+=t("mism",{x:a.total});}if(a.gagal){s+=t("fail",{g:a.gagal});}}
   else{s=t(STAT.k,STAT.a);}
-  e.textContent=s;e.className="status"+(STAT.err?" err":"");
+  e.textContent=s;e.className="status"+(STAT.err?" err":"")+((STAT.k==="fl"||STAT.k==="fd")?" busy":"");
 }
 function S(k,a,err){STAT={k:k,a:a||null,err:!!err};drawSt();}
 function prog(p){$("pg").style.display=p==null?"none":"block";if(p!=null){$("pgi").style.width=Math.round(p*100)+"%";}}
