@@ -41,13 +41,13 @@ Tanpa instalasi, tanpa proses build, tanpa server, tanpa akun.
 ```
 Browser Anda ──► api.lelang.go.id (katalog publik + detail lot)
       │
-      └─► baca alamat → cocokkan dengan data kode pos Pos Indonesia → tabel → Excel
+      └─► baca alamat → cocokkan dengan data kode pos → tabel → Excel
 ```
 Semuanya berjalan di browser. Halaman ini tidak punya server dan tidak memakai analitik. Yang disimpan di browser hanya pilihan tema dan bahasa.
 
 ### Keterbatasan
 - **Tidak resmi.** Memakai API publik yang sama dengan yang dipakai situs lelang.go.id. Jika berubah, halaman bisa berhenti bekerja sampai diperbarui.
-- **Kode pos adalah hasil pencocokan**, bukan data resmi lot. Diambil dari alamat jika tertulis, jika tidak dari data Pos Indonesia berdasarkan kelurahan, dan bisa berbeda dengan kondisi terbaru. Lot tanpa kelurahan di alamat tertulis `-`.
+- **Kode pos adalah hasil pencocokan**, bukan data resmi lot. Diambil dari alamat jika tertulis, jika tidak dari dataset publik Indonesia-Postal-Code berdasarkan kelurahan, dan bisa berbeda dengan kondisi terbaru. Lot tanpa kelurahan di alamat tertulis `-`.
 - **Estimasi biaya hanya perkiraan sederhana** (nilai limit ditambah 2%), bukan penawaran resmi.
 - **Selalu verifikasi di lelang.go.id** sebelum menawar. Alat ini bukan nasihat keuangan atau hukum.
 

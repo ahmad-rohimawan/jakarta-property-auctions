@@ -41,13 +41,13 @@ No install, no build step, no server, no account.
 ```
 Your browser ──► api.lelang.go.id (public catalogue + lot detail)
       │
-      └─► parse address → match against Pos Indonesia postal data → table → Excel
+      └─► parse address → match against postal-code data → table → Excel
 ```
 Everything runs in your browser. The page has no backend and no analytics, and it stores only your theme and language choice locally.
 
 Engineering notes, for the curious:
 - **Reverse-engineered public API.** The catalogue endpoint is queried once with a large page size and de-duplicated by lot ID, because small page sizes returned duplicate and missing lots when many lots tie on the same limit value.
-- **Address parsing.** Free-text addresses are parsed for sub-district and district with tolerance for typos and abbreviations (`Kel.`, `Kelurahan`, `Kelurhan`, missing spaces), then matched to Pos Indonesia postal-code data using normalised keys and fuzzy matching (Levenshtein distance). When the sub-district is missing, a text search over known names is the fallback.
+- **Address parsing.** Free-text addresses are parsed for sub-district and district with tolerance for typos and abbreviations (`Kel.`, `Kelurahan`, `Kelurhan`, missing spaces), then matched to the public Indonesia-Postal-Code dataset (pentagonal) using normalised keys and fuzzy matching (Levenshtein distance). When the sub-district is missing, a text search over known names is the fallback.
 - **Concurrency control.** Lot details are fetched through a small worker pool with retry.
 - **Vanilla JavaScript.** No framework and no dependencies except an optional Excel library loaded on demand.
 - **i18n without a library.** A small dictionary layer for UI text, dates, number formats and exports.
@@ -55,7 +55,7 @@ Engineering notes, for the curious:
 
 ### Limits you should know
 - **Unofficial.** It relies on the same public API the lelang.go.id site itself uses. If that changes, the page may stop working until it is updated.
-- **Postal codes are inferred**, not official lot data. They come from the address when written, otherwise from Pos Indonesia data by sub-district, and may differ from current conditions. Lots without a sub-district in the address show `-`.
+- **Postal codes are inferred**, not official lot data. They come from the address when written, otherwise from the public Indonesia-Postal-Code dataset by sub-district, and may differ from current conditions. Lots without a sub-district in the address show `-`.
 - **Estimated cost is a simple estimate** (limit value plus 2%), not a quote.
 - **Always verify on lelang.go.id** before bidding. This tool is not financial or legal advice.
 

@@ -32,4 +32,4 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-The upstream README refers to BPS (Badan Pusat Statistik) as the reference for postal code data. This project does not claim ownership of the underlying data. Postal codes shown here are inferred and may be incorrect.
+The upstream README points to BPS (Badan Pusat Statistik) and Pos Indonesia pages as references but does not state where its data comes from. This project does not claim ownership of, or an official source for, the underlying data. Postal codes shown here are inferred and may be incorrect.
