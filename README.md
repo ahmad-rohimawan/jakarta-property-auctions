@@ -51,7 +51,7 @@ Engineering notes, for the curious:
 - **Concurrency control.** Lot details are fetched through a small worker pool with retry.
 - **Vanilla JavaScript.** No framework and no dependencies except an optional Excel library loaded on demand.
 - **i18n without a library.** A small dictionary layer for UI text, dates, number formats and exports.
-- **Tested** with unit tests, a headless-browser (Playwright) run with mocked APIs, and a check against the live catalogue (283 lots at the time of writing).
+- **Tested** with unit tests, a headless-browser (Playwright) run with mocked APIs, and a check against the live catalogue (494 lots across nine cities on 7 December 2026, with sub-district, district and postal code filled for all new-city lots).
 
 ### Limits you should know
 - **Unofficial.** It relies on the same public API the lelang.go.id site itself uses. If that changes, the page may stop working until it is updated.
