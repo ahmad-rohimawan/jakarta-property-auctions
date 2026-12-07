@@ -19,7 +19,7 @@ I don't come from a coding background. I built this by working with AI (Claude),
 Browsing government property auctions on lelang.go.id means opening lot after lot. You can't see location, deposit, limit value, estimated cost and deadline side by side, and you can't export them. This page does that in one click: pick a city, sort, filter, download.
 
 ### What you get
-- **One click, full picture.** Fetches every land, house and apartment lot up to Rp2 billion across all five Jakarta administrative cities plus South Tangerang, Bekasi City, Depok City and Tangerang City. Regencies (kabupaten) are not included.
+- **One click, full picture.** Fetches every land, house and apartment lot up to Rp2 billion across all five Jakarta administrative cities plus Bekasi City, Depok City, Tangerang City and South Tangerang City. Regencies (kabupaten) are not included.
 - **Clean columns.** Type, city, sub-district (*kelurahan*), district (*kecamatan*), postal code, area (m²), bid deposit, limit value, estimated cost, deposit deadline, auction deadline, days left, land title (SHM, SHGB, ...) and a direct link to each lot.
 - **Estimated cost.** Limit value plus 2% auction fee (*Bea Lelang*).
 - **Filter and sort.** City, district, text search, limit range, deadline window, property type. Sort on any column. The header stays visible while you scroll.

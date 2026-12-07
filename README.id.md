@@ -19,7 +19,7 @@ Saya tidak punya latar belakang pemrograman. Proyek ini saya bangun bersama AI (
 Memantau lelang aset di lelang.go.id berarti membuka lot satu per satu. Lokasi, uang jaminan, nilai limit, estimasi biaya, dan batas waktu tidak bisa dilihat berdampingan, dan tidak bisa diekspor. Halaman ini melakukannya dengan satu klik: pilih kota, urutkan, filter, unduh.
 
 ### Fitur
-- **Satu klik, gambaran lengkap.** Mengambil semua lot tanah, rumah, dan apartemen sampai Rp2 miliar di seluruh Jakarta (lima kota administrasi), Tangerang Selatan, Kota Bekasi, Kota Depok, dan Kota Tangerang. Kabupaten tidak termasuk.
+- **Satu klik, gambaran lengkap.** Mengambil semua lot tanah, rumah, dan apartemen sampai Rp2 miliar di seluruh Jakarta (lima kota administrasi), Kota Bekasi, Kota Depok, Kota Tangerang, dan Kota Tangerang Selatan. Kabupaten tidak termasuk.
 - **Kolom rapi.** Jenis, kota, kelurahan, kecamatan, kode pos, luas (m²), uang jaminan, nilai limit, estimasi biaya, deadline DP, batas lelang, sisa hari, sertifikat (SHM, SHGB, dan lainnya), serta link langsung ke tiap lot.
 - **Estimasi biaya.** Nilai limit ditambah 2% (Bea Lelang).
 - **Filter dan urutan.** Kota, kecamatan, pencarian teks, rentang limit, rentang batas lelang, dan jenis properti. Semua kolom bisa diurutkan, dan header tabel tetap terlihat saat menggulir.
