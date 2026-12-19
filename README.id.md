@@ -22,7 +22,7 @@ Memantau lelang aset di lelang.go.id berarti membuka lot satu per satu. Lokasi, 
 - **Satu klik, gambaran lengkap.** Mengambil semua lot tanah, rumah, dan apartemen sampai Rp2 miliar di seluruh Jakarta (lima kota administrasi), Kota Bekasi, Kota Depok, Kota Tangerang, dan Kota Tangerang Selatan. Kabupaten tidak termasuk.
 - **Kolom rapi.** Jenis, kota, kelurahan, kecamatan, kode pos, luas (m²), uang jaminan, nilai limit, estimasi biaya, deadline DP, batas lelang, sisa hari, sertifikat (SHM, SHGB, dan lainnya), serta link langsung ke tiap lot.
 - **Estimasi biaya.** Nilai limit ditambah 2% (Bea Lelang).
-- **Filter dan urutan.** Kota, kecamatan, pencarian teks, rentang limit, rentang batas lelang, dan jenis properti. Semua kolom bisa diurutkan, dan header tabel tetap terlihat saat menggulir.
+- **Filter dan urutan.** Kota, kecamatan, pencarian teks, rentang limit, rentang batas lelang, dan jenis properti. Semua kolom bisa diurutkan.
 - **Ekspor.** Unduh Excel (link bisa diklik, format rupiah), dengan cadangan CSV.
 - **Tema gelap dan terang**, **bahasa Inggris dan Indonesia**, tampilan responsif dari HP sampai layar lebar.
 
@@ -50,6 +50,9 @@ Semuanya berjalan di browser. Halaman ini tidak punya server dan tidak memakai a
 - **Kode pos adalah hasil pencocokan**, bukan data resmi lot. Diambil dari alamat jika tertulis, jika tidak dari dataset publik Indonesia-Postal-Code berdasarkan kelurahan, dan bisa berbeda dengan kondisi terbaru. Lot tanpa kelurahan di alamat tertulis `-`.
 - **Estimasi biaya hanya perkiraan sederhana** (nilai limit ditambah 2%), bukan penawaran resmi.
 - **Selalu verifikasi di lelang.go.id** sebelum menawar. Alat ini bukan nasihat keuangan atau hukum.
+
+### Saran dan permintaan
+Saran atau permintaan lain bisa dikirim lewat email ke [mail@ahmad-rohimawan.my.id](mailto:mail@ahmad-rohimawan.my.id).
 
 ### Penafian
 Tidak berafiliasi dengan DJKN, KPKNL, atau lelang.go.id. Data adalah milik penerbit aslinya.
