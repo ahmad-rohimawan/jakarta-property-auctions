@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5uM5Mk++4BgR0J5gOvZpYIozU4VJni+iO9RDWuBGggM=' https://cdn.sheetjs.com; connect-src https://api.lelang.go.id; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Jakarta and Neighboring Cities Auctions</title>
 <style>
 :root{
@@ -191,6 +192,7 @@ th.desc::after{content:" \2193"}
   <p class="copy">Copyright (c) 2026 Ahmad Rohimawan</p>
 </div>
 <script>
+if (window.top !== window.self) { document.documentElement.style.display = 'none'; }
 (function(){
 "use strict";
 var API="https://api.lelang.go.id/api/v1/landing-page/";
@@ -476,7 +478,7 @@ function wireTools(){
 function csvEsc(v){v=String(v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
 function headRow(){return ["h_no","h_jenis","h_kota","h_kel","h_kec","h_pos","h_luas","h_uj","h_nl","h_est","h_dp","h_bl","h_sisa","h_sert","h_link"].map(function(k){return t(k);});}
 function unduh(blob,name){var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1500);}
-function loadXLSX(){return new Promise(function(ok,no){if(window.XLSX){ok(window.XLSX);return;}var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=function(){ok(window.XLSX);};s.onerror=function(){no(new Error("xlsx"));};document.head.appendChild(s);});}
+function loadXLSX(){return new Promise(function(ok,no){if(window.XLSX){ok(window.XLSX);return;}var s=document.createElement("script");s.src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";s.integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT";s.crossOrigin="anonymous";s.referrerPolicy="no-referrer";s.onload=function(){ok(window.XLSX);};s.onerror=function(){no(new Error("xlsx"));};document.head.appendChild(s);});}
 async function excel(){
   var name=t("file")+hariWIB()+".xlsx";
   try{
