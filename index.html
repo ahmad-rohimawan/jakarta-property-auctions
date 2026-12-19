@@ -74,6 +74,9 @@ footer{margin-top:20px;color:var(--mute);font-size:12.5px;max-width:none}
 .contact{margin:8px 0 0;color:var(--mute);font-size:12.5px;max-width:none}
 .contact a{color:var(--link);text-decoration:none;font-weight:500}
 .contact a:hover{text-decoration:underline}
+.support{margin:8px 0 0;padding-bottom:24px;color:var(--mute);font-size:12.5px;max-width:none}
+.support a{color:var(--link);font-weight:500;text-decoration:underline;text-underline-offset:2px}
+.support a:hover{text-decoration-thickness:2px}
 
 [hidden]{display:none!important}
 .main button{border-color:var(--line);color:var(--ink)}
@@ -183,6 +186,7 @@ th.desc::after{content:" \2193"}
   </div>
   <footer data-i="foot"></footer>
   <p class="contact" data-i="contact"></p>
+  <p class="support" data-i="support"></p>
 </div>
 <script>
 (function(){
@@ -203,6 +207,7 @@ h_no:"No",h_jenis:"Type",h_kota:"City",h_kel:"Sub-district",h_kec:"District",h_p
 h_dp:"Deposit Deadline",h_bl:"Auction Deadline",h_sisa:"Days Left",h_sert:"Land Title",h_link:"Link",s_est:"Est. Cost",s_luas:"Area",
 foot:"Sub-district and district come from the lot address. Postal code comes from the address, otherwise from the public Indonesia-Postal-Code dataset by sub-district. Est. Cost = Limit Value plus 2% (auction fee, Bea Lelang).",
 contact:"Suggestions and other requests are welcome. Please email mail@ahmad-rohimawan.my.id.",
+support:"Please support my project via GitHub, SociaBuzz, or Trakteer.",
 all_city:"All cities",all_kec:"All districts",shown:"Shown",of:"of",end2:"Ending in 2 days or less",
 fl:"Fetching lot list... Please wait.",fd:"Fetching details {d} of {n} lots... Please wait.",
 done:"{n} lots found, fetched {t}.",mism:" Site shows {x}, which does not match.",fail:" {g} lots failed to load details (columns filled with -).",
@@ -221,6 +226,7 @@ h_no:"No",h_jenis:"Jenis",h_kota:"Kota",h_kel:"Kelurahan",h_kec:"Kecamatan",h_po
 h_dp:"Deadline DP",h_bl:"Batas Lelang",h_sisa:"Sisa Hari",h_sert:"Sertifikat",h_link:"Link",s_est:"Estimasi Biaya",s_luas:"Luas",
 foot:"Kelurahan dan kecamatan dari alamat lot. Kode pos dari alamat, jika tidak ada dari dataset publik Indonesia-Postal-Code per kelurahan. Estimasi Biaya = Nilai Limit ditambah 2% (Bea Lelang).",
 contact:"Saran dan permintaan lain dapat disampaikan melalui email ke mail@ahmad-rohimawan.my.id.",
+support:"Silakan dukung proyek saya melalui GitHub, SociaBuzz, atau Trakteer.",
 all_city:"Semua kota",all_kec:"Semua kecamatan",shown:"Ditampilkan",of:"dari",end2:"Berakhir 2 hari lagi atau kurang",
 fl:"Mengambil daftar lot... Mohon tunggu.",fd:"Mengambil detail {d} dari {n} lot... Mohon tunggu.",
 done:"{n} lot ditemukan, diambil {t}.",mism:" Jumlah di situs {x}, tidak cocok.",fail:" {g} lot gagal dimuat detailnya (kolom diisi -).",
@@ -497,6 +503,8 @@ function applyLang(simpan){
   if(dp){var tx=dp.textContent,ix=tx.lastIndexOf("lelang.go.id");if(ix>-1){var a=document.createElement("a");a.href="https://lelang.go.id/";a.target="_blank";a.rel="noopener noreferrer";a.textContent="lelang.go.id";dp.textContent="";dp.appendChild(document.createTextNode(tx.slice(0,ix)));dp.appendChild(a);dp.appendChild(document.createTextNode(tx.slice(ix+12)));}}
   var ct=document.querySelector('[data-i="contact"]');
   if(ct){var cx=ct.textContent,EM="mail@ahmad-rohimawan.my.id",ci=cx.indexOf(EM);if(ci>-1){var ca=document.createElement("a");ca.href="mailto:"+EM;ca.textContent=EM;ct.textContent="";ct.appendChild(document.createTextNode(cx.slice(0,ci)));ct.appendChild(ca);ct.appendChild(document.createTextNode(cx.slice(ci+EM.length)));}}
+  var sp=document.querySelector('[data-i="support"]');
+  if(sp){var sx=sp.textContent,SL=[["GitHub","https://github.com/sponsors/ahmad-rohimawan"],["SociaBuzz","https://sociabuzz.com/ahmad_rohimawan/support"],["Trakteer","https://trakteer.id/ahmad.rohimawan/gift"]],sc=0,si,sa;sp.textContent="";SL.forEach(function(l){si=sx.indexOf(l[0],sc);if(si<0){return;}sp.appendChild(document.createTextNode(sx.slice(sc,si)));sa=document.createElement("a");sa.href=l[1];sa.target="_blank";sa.rel="noopener noreferrer";sa.textContent=l[0];sp.appendChild(sa);sc=si+l[0].length;});sp.appendChild(document.createTextNode(sx.slice(sc)));}
   document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.getAttribute("data-ph"));});
   document.querySelectorAll("[data-al]").forEach(function(e){var k=e.getAttribute("data-al");e.setAttribute("aria-label",k==="dir"?t("dir"):t(k));});
   $("theme").setAttribute("aria-label",t("theme"));$("theme").title=t("theme");$("lang").setAttribute("aria-label",t("lang"));$("lang").title=t("lang");
