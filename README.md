@@ -6,7 +6,7 @@
 
 ![Dark theme, desktop](docs/screenshot-dark.png)
 
-**[Open the live demo](https://ahmad-rohimawan.github.io/jakarta-property-auctions/)**
+**[Open the live demo](https://ahmad-rohimawan.my.id/jakarta-property-auctions/)**
 
 > Screenshots use sample data.
 
