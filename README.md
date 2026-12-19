@@ -22,7 +22,7 @@ Browsing government property auctions on lelang.go.id means opening lot after lo
 - **One click, full picture.** Fetches every land, house and apartment lot up to Rp2 billion across all five Jakarta administrative cities plus Bekasi City, Depok City, Tangerang City and South Tangerang City. Regencies (kabupaten) are not included.
 - **Clean columns.** Type, city, sub-district (*kelurahan*), district (*kecamatan*), postal code, area (m²), bid deposit, limit value, estimated cost, deposit deadline, auction deadline, days left, land title (SHM, SHGB, ...) and a direct link to each lot.
 - **Estimated cost.** Limit value plus 2% auction fee (*Bea Lelang*).
-- **Filter and sort.** City, district, text search, limit range, deadline window, property type. Sort on any column. The header stays visible while you scroll.
+- **Filter and sort.** City, district, text search, limit range, deadline window, property type. Sort on any column.
 - **Export.** Download as Excel (clickable links, currency formats) with a CSV fallback.
 - **Dark and light theme**, **English and Bahasa Indonesia**, responsive from phone to widescreen, and keyboard and screen-reader friendly controls.
 
@@ -58,6 +58,9 @@ Engineering notes, for the curious:
 - **Postal codes are inferred**, not official lot data. They come from the address when written, otherwise from the public Indonesia-Postal-Code dataset by sub-district, and may differ from current conditions. Lots without a sub-district in the address show `-`.
 - **Estimated cost is a simple estimate** (limit value plus 2%), not a quote.
 - **Always verify on lelang.go.id** before bidding. This tool is not financial or legal advice.
+
+### Feedback and requests
+Suggestions or other requests are welcome by email: [mail@ahmad-rohimawan.my.id](mailto:mail@ahmad-rohimawan.my.id).
 
 ### Disclaimer
 Not affiliated with, endorsed by, or connected to DJKN, KPKNL or lelang.go.id. Data belongs to its original publisher.
