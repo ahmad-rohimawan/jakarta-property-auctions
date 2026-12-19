@@ -60,7 +60,7 @@ Engineering notes, for the curious:
 - **Always verify on lelang.go.id** before bidding. This tool is not financial or legal advice.
 
 ### Feedback and requests
-Suggestions or other requests are welcome by email: [mail@ahmad-rohimawan.my.id](mailto:mail@ahmad-rohimawan.my.id).
+Suggestions and other requests are welcome. Please email [mail@ahmad-rohimawan.my.id](mailto:mail@ahmad-rohimawan.my.id).
 
 ### Disclaimer
 Not affiliated with, endorsed by, or connected to DJKN, KPKNL or lelang.go.id. Data belongs to its original publisher.
