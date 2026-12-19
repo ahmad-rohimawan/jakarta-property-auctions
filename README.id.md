@@ -52,7 +52,7 @@ Semuanya berjalan di browser. Halaman ini tidak punya server dan tidak memakai a
 - **Selalu verifikasi di lelang.go.id** sebelum menawar. Alat ini bukan nasihat keuangan atau hukum.
 
 ### Saran dan permintaan
-Saran maupun permintaan lain dapat disampaikan melalui email ke [mail@ahmad-rohimawan.my.id](mailto:mail@ahmad-rohimawan.my.id).
+Saran dan permintaan lain dapat disampaikan melalui email ke [mail@ahmad-rohimawan.my.id](mailto:mail@ahmad-rohimawan.my.id).
 
 ### Penafian
 Tidak berafiliasi dengan DJKN, KPKNL, atau lelang.go.id. Data adalah milik penerbit aslinya.
